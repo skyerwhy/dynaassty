@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DYNASTY AGENCY | Продюсерское агентство</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FFFFFF;
+            --secondary: #F5F5F7;
+            --accent: #FFD700;
+            --dark: #111111;
+            --gray: #2A2A2A;
+            --light-gray: #3A3A3A;
+            --transition: all 0.6s ease;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 100%);
+            color: var(--primary);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+            font-weight: 400;
+            min-height: 100vh;
+        }
+
+        .page {
+            min-height: 100vh;
+            width: 100%;
+            padding: 20px 15px;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .page.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .page.fade-out {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        h1, h2, h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .main-title {
+            font-size: clamp(2rem, 8vw, 2.8rem);
+            margin-bottom: 40px;
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            animation: titlePulse 6s ease-in-out infinite;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .main-title:hover {
+            color: var(--accent);
+            transform: scale(1.05);
+        }
+
+        @keyframes titlePulse {
+            0% {
+                transform: scale(1);
+                text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            }
+            50% {
+                transform: scale(1.03);
+                text-shadow: 0 0 25px rgba(255, 255, 255, 0.8), 0 0 35px rgba(255, 215, 0, 0.4);
+            }
+            100% {
+                transform: scale(1);
+                text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            }
+        }
+
+        .main-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
+            opacity: 0.8;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+            max-width: 350px;
+        }
+
+        .btn {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--primary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 18px 25px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-radius: 50px;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: 0.6s;
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .btn:hover::after {
+            opacity: 1;
+        }
+
+        .btn-primary {
+            background: rgba(255, 215, 0, 0.1);
+            color: var(--primary);
+            font-weight: 600;
+            padding: 20px 30px;
+            margin: 20px auto;
+            display: block;
+            max-width: 300px;
+            font-size: 1.1rem;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            border-radius: 50px;
+        }
+
+        .btn-primary:hover {
+            background: rgba(255, 215, 0, 0.15);
+            border-color: rgba(255, 215, 0, 0.5);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .content-block {
+            width: 100%;
+            max-width: 700px;
+            margin: 20px 0;
+            padding: 25px;
+            background: rgba(30, 30, 30, 0.7);
+            backdrop-filter: blur(15px);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+
+        .content-block.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .highlight {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 3px solid var(--accent);
+            transition: var(--transition);
+        }
+
+        .highlight:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateX(5px);
+        }
+
+        .price {
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin: 15px 0;
+            text-align: center;
+            color: var(--accent);
+        }
+
+        .service-list {
+            list-style-type: none;
+            margin: 20px 0;
+        }
+
+        .service-list li {
+            margin: 15px 0;
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            transition: var(--transition);
+            position: relative;
+            padding-left: 40px;
+            border-radius: 10px;
+        }
+
+        .service-list li::before {
+            content: '→';
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .back-btn {
+            margin: 40px auto 0;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 16px 30px;
+            max-width: 250px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            display: block;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+
+        .back-btn.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .page-content {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .text-highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .centered {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .service-card {
+            background: rgba(30, 30, 30, 0.7);
+            padding: 25px;
+            margin: 20px 0;
+            transition: var(--transition);
+            width: 100%;
+            max-width: 500px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+
+        .service-card.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .service-card h3 {
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .premium-badge {
+            display: inline-block;
+            background: rgba(255, 215, 0, 0.1);
+            color: var(--accent);
+            padding: 6px 15px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 15px;
+        }
+
+        .trust-indicators {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .trust-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px 20px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+        }
+
+        .trust-item::before {
+            content: '✓';
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .client-logos {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 30px 0;
+            opacity: 0.8;
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .client-logo {
+            font-weight: 500;
+            font-size: 1rem;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            text-align: left;
+            transition: var(--transition);
+        }
+
+        .founder-section {
+            background: rgba(30, 30, 30, 0.7);
+            padding: 25px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+
+        .founder-section.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .founder-section h3 {
+            color: var(--accent);
+            margin-bottom: 12px;
+            text-align: left;
+            font-size: 1.3rem;
+        }
+
+        .founder-section p {
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .section-title {
+            font-size: clamp(1.5rem, 6vw, 2.2rem);
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 1s ease;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            animation: titleGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0% {
+                text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            }
+            50% {
+                text-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 0 0 30px rgba(255, 215, 0, 0.5);
+            }
+            100% {
+                text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            }
+        }
+
+        .section-title.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .long-title {
+            font-size: clamp(1.3rem, 5vw, 1.8rem);
+        }
+
+        /* Центрирование главного меню и страницы услуг */
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100%;
+        }
+
+        /* Стили для кнопок заказа */
+        .order-btn {
+            background: rgba(255, 215, 0, 0.1);
+            color: var(--primary);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            padding: 14px 25px;
+            margin-top: 20px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 50px;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+            display: block;
+            width: 100%;
+            max-width: 250px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .order-btn:hover {
+            background: rgba(255, 215, 0, 0.15);
+            border-color: rgba(255, 215, 0, 0.5);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.2);
+        }
+
+        /* Мобильная адаптация */
+        @media (max-width: 768px) {
+            .page {
+                padding: 15px 10px;
+                justify-content: flex-start;
+                padding-top: 30px;
+            }
+
+            .menu {
+                max-width: 100%;
+                gap: 12px;
+            }
+
+            .btn {
+                padding: 16px 20px;
+                font-size: 0.9rem;
+            }
+
+            .content-block {
+                padding: 20px;
+                margin: 15px 0;
+            }
+
+            .service-card {
+                padding: 20px;
+                margin: 15px 0;
+            }
+
+            .service-list li {
+                padding: 12px;
+                padding-left: 35px;
+            }
+
+            .trust-indicators {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .trust-item {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .client-logos {
+                max-width: 100%;
+            }
+
+            .founder-section {
+                padding: 20px;
+            }
+            
+            .section-title {
+                font-size: clamp(1.4rem, 5vw, 2rem);
+            }
+            
+            .long-title {
+                font-size: clamp(1.2rem, 4.5vw, 1.6rem);
+            }
+            
+            .order-btn {
+                padding: 12px 20px;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 1.8rem;
+                margin-bottom: 30px;
+            }
+
+            .btn {
+                padding: 14px 18px;
+                font-size: 0.85rem;
+            }
+
+            .btn-primary {
+                padding: 16px 25px;
+                font-size: 1rem;
+            }
+
+            .content-block, .service-card, .founder-section {
+                padding: 15px;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+
+            h3 {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: clamp(1.3rem, 4.5vw, 1.8rem);
+            }
+            
+            .long-title {
+                font-size: clamp(1.1rem, 4vw, 1.5rem);
+            }
+            
+            .order-btn {
+                padding: 10px 18px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Главная страница -->
+    <div id="main-page" class="page active">
+        <div class="main-container">
+            <h1 class="main-title" onclick="window.open('https://t.me/dynasty_agency', '_blank')">DYNASTY AGENCY</h1>
+            <div class="menu">
+                <button class="btn" onclick="showPage('agency-page')">АГЕНСТВО</button>
+                <button class="btn" onclick="showPage('services-page')">УСЛУГИ</button>
+                <button class="btn" onclick="showPage('cases-page')">КЕЙСЫ</button>
+                <button class="btn" onclick="showPage('founder-page')">ОСНОВАТЕЛЬ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Страница Агентства -->
+    <div id="agency-page" class="page">
+        <div class="centered">
+            <h1 class="section-title">АГЕНСТВО</h1>
+        </div>
+        <div class="page-content">
+            <div class="content-block">
+                <h2>Увеличим ваш чистый доход <span class="text-highlight">В НЕСКОЛЬКО РАЗ</span> через социальные сети и личный бренд</h2>
+            </div>
+            <div class="content-block">
+                <h2>Мы предлагаем <span class="text-highlight">ПОЛНЫЙ КОМПЛЕКС</span> услуг, необходимых для прорыва в медиапространстве</h2>
+            </div>
+            <div class="content-block">
+                <h2>Если вы:</h2>
+                <div class="highlight">Предприниматель</div>
+                <div class="highlight">Эксперт в любой сфере</div>
+                <div class="highlight">Владелец бизнеса или агентства</div>
+                <h3>— это именно то, что вы искали</h3>
+            </div>
+            <div class="content-block centered">
+                <h2>НАЧНИТЕ РАБОТАТЬ С НАМИ ПРЯМО СЕЙЧАС</h2>
+                <button class="btn btn-primary pulse" onclick="window.open('https://t.me/skyerwhyy', '_blank')">НАЧАТЬ РАБОТУ</button>
+                <p>и мы покажем вам верное направление для достижения успеха</p>
+            </div>
+            <button class="btn back-btn" onclick="showPage('main-page')">ВЕРНУТЬСЯ НАЗАД</button>
+        </div>
+    </div>
+
+    <!-- Страница Услуг -->
+    <div id="services-page" class="page">
+        <div class="main-container">
+            <h1 class="section-title">УСЛУГИ</h1>
+            <div class="menu">
+                <button class="btn" onclick="showPage('editing-page')">МОНТАЖ</button>
+                <button class="btn" onclick="showPage('production-page')">ПРОДЮСИРОВАНИЕ</button>
+                <button class="btn" onclick="showPage('programming-page')">ПРОГРАММИРОВАНИЕ</button>
+                <button class="btn" onclick="showPage('design-page')">ДИЗАЙН</button>
+                <button class="btn back-btn" onclick="showPage('main-page')">ВЕРНУТЬСЯ НАЗАД</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Страница Монтажа -->
+    <div id="editing-page" class="page">
+        <div class="centered">
+            <h1 class="section-title">МОНТАЖ</h1>
+        </div>
+        <div class="page-content">
+            <div class="service-card">
+                <div class="premium-badge">Премиум качество</div>
+                <h2>1. Объёмный Формат</h2>
+                <p>Наши успешные проекты в этом формате</p>
+                <p>Беспроигрышное решение для раскрутки вашего личного бренда с нуля, с тестированием различных тематик и концепций.</p>
+                <p>Топовые инфлюенсеры набирают миллионы просмотров благодаря этому формату.</p>
+                <p>Включает: Нарезку + Субтитры + Музыкальное сопровождение</p>
+                <p>Оптимальное количество роликов в день: 8 — 15</p>
+                <p>Идеально подходит для создания рилсов из интервью на YouTube — не требуется время на съёмку.</p>
+                <p>Вы предоставляете длинное видео — мы его нарезаем — вы публикуете в Instagram и TikTok — получаете просмотры и клиентов.</p>
+                <div class="price">₽750/рилс</div>
+                <div class="price">(от 50 роликов — ₽550/рилс)</div>
+                <button class="order-btn" onclick="window.open('https://t.me/skyerwhyy', '_blank')">СДЕЛАТЬ ЗАКАЗ</button>
+            </div>
+            
+            <div class="service-card">
+                <div class="premium-badge">Эксперт уровень</div>
+                <h2>2. Экспертный Формат</h2>
+                <p>Наши проекты в этом формате</p>
+                <p>Лучший выбор для максимального раскрытия вашей экспертизы для целевой аудитории и привлечения крупных клиентов.</p>
+                <p>Включает: Максимальная динамика + Графика + Работа с текстом + Учет ваших пожеланий и материалов + Разработка уникального стиля + Цветокоррекция</p>
+                <p>Оптимальное количество роликов в день: 2 — 4</p>
+                <p>Высший уровень монтажа на рынке рилсов.</p>
+                <p>Тот самый формат, который вы видите у предпринимателей с миллионными охватами.</p>
+                <div class="price">₽3500/рилс</div>
+                <div class="price">(от 5 роликов — ₽3000/рилс)</div>
+                <button class="order-btn" onclick="window.open('https://t.me/skyerwhyy', '_blank')">СДЕЛАТЬ ЗАКАЗ</button>
+            </div>
+            
+            <div class="service-card">
+                <h2>ГОРИЗОНТАЛЬНЫЕ ВИДЕО (YouTube)</h2>
+                
+                <h3>1. Разговорный Формат</h3>
+                <p>Наши проекты в этом формате</p>
+                <p>Этот формат создает высокововлеченную аудиторию, увлеченную вашей личностью.</p>
+                <p>Помогает раскрыться, завоевать доверие, привлечь самую лояльную аудиторию.</p>
+                <div class="price">500 — 1000₽/мин</div>
+                
+                <h3>2. Обучающий/Экспертный Формат</h3>
+                <p>Наши проекты в этом формате</p>
+                <p>Широкая аудитория, высокие просмотры, интенсивная динамика.</p>
+                <p>Подходит всем, кто стремится к быстрому росту и четко понимает, что хочет реализовать в монтаже.</p>
+                <div class="price">1500 — 3000₽/мин</div>
+                
+                <h3>3. Подкасты</h3>
+                <p>Стоимость зависит от количества камер и продолжительности.</p>
+                <div class="price">25 — 50 тыс₽ за весь подкаст</div>
+                
+                <button class="order-btn" onclick="window.open('https://t.me/skyerwhyy', '_blank')">СДЕЛАТЬ ЗАКАЗ</button>
+            </div>
+            
+            <button class="btn back-btn" onclick="showPage('services-page')">ВЕРНУТЬСЯ НАЗАД</button>
+        </div>
+    </div>
+
+    <!-- Страница Продюсирования -->
+    <div id="production-page" class="page">
+        <div class="centered">
+            <h1 class="section-title long-title">ПРОДЮСИРОВАНИЕ</h1>
+        </div>
+        <div class="page-content">
+            <div class="service-card">
+                <h2>ЧТО ВКЛЮЧЕНО И ЧТО ВЫ ПОЛУЧИТЕ</h2>
+                
+                <div class="highlight">
+                    <h3>🎯 Определение формата и ниши</h3>
+                    <p>Определим ваш формат, нишу и тематики</p>
+                </div>
+                
+                <div class="highlight">
+                    <h3>📋 Полный план действий</h3>
+                    <p>Детальный план: что, как, где и в каком объеме снимать</p>
+                </div>
+                
+                <div class="highlight">
+                    <h3>💰 Монетизация</h3>
+                    <p>Стратегия монетизации в кратчайшие сроки</p>
+                </div>
+                
+                <div class="highlight">
+                    <h3>📞 12 консультаций</h3>
+                    <p>Еженедельные консультации на протяжении трёх недель</p>
+                </div>
+                
+                <div class="highlight">
+                    <h3>💬 Личные сообщения</h3>
+                    <p>Работа со мной в личных сообщениях без ограничений. При возникновении вопросов или необходимости обсудить работу — сразу пишите мне, и я отвечу</p>
+                </div>
+                
+                <div class="highlight">
+                    <h3>🔥 Максимальная вовлечённость</h3>
+                    <p>Работаю на результат и выкладываюсь на 101%</p>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <h2>РЕЗУЛЬТАТ</h2>
+                
+                <div class="highlight">
+                    <h3>🚀 Готовность к успеху</h3>
+                    <p>Вы получаете абсолютно всё необходимое для достижения первых результатов и продаж в медиа</p>
+                </div>
+                
+                <div class="price">Стоимость услуги: 200 000 ₽</div>
+                
+                <button class="order-btn" onclick="window.open('https://t.me/skyerwhyy', '_blank')">СДЕЛАТЬ ЗАКАЗ</button>
+            </div>
+            
+            <button class="btn back-btn" onclick="showPage('services-page')">ВЕРНУТЬСЯ НАЗАД</button>
+        </div>
+    </div>
+
+    <!-- Страница Программирования -->
+    <div id="programming-page" class="page">
+        <div class="centered">
+            <h1 class="section-title long-title">ПРОГРАММИРОВАНИЕ</h1>
+        </div>
+        <div class="page-content">
+            <div class="service-card">
+                <h2>Создадим для вас Telegram бота</h2>
+                <p>Мы разработаем функционального Telegram бота, который обеспечит удобство взаимодействия с вашими клиентами, позволит эффективно представить ваш продукт или услуги и автоматизирует ключевые бизнес-процессы.</p>
+                
+                <p>Наши боты:</p>
+                <ul class="service-list">
+                    <li>Обеспечивают круглосуточную поддержку клиентов</li>
+                    <li>Представляют информацию о ваших услугах в интерактивном формате</li>
+                    <li>Собирают заявки и обрабатывают запросы</li>
+                    <li>Интегрируются с вашей CRM-системой</li>
+                    <li>Проводят опросы и собирают обратную связь</li>
+                    <li>Автоматизируют процесс продаж</li>
+                </ul>
+                
+                <p>Мы создаем ботов с индивидуальным дизайном, учитывающим специфику вашего бизнеса и целевой аудитории. Каждый бот проходит тщательное тестирование перед запуском.</p>
+                
+                <div class="price">Стоимость от 7500 рублей</div>
+                
+                <button class="order-btn" onclick="window.open('https://t.me/skyerwhyy', '_blank')">СДЕЛАТЬ ЗАКАЗ</button>
+            </div>
+            
+            <!-- НОВАЯ УСЛУГА: Разработка сайтов -->
+            <div class="service-card">
+                <h2>Разработка сайтов</h2>
+                <p>Мы создаем современные, адаптивные и функциональные веб-сайты, которые эффективно представляют ваш бренд в интернете и привлекают клиентов.</p>
+                
+                <p>Наши услуги по разработке сайтов:</p>
+                <ul class="service-list">
+                    <li>Создание лендингов для продвижения продуктов и услуг</li>
+                    <li>Разработка корпоративных сайтов для бизнеса</li>
+                    <li>Создание интернет-магазинов с полным функционалом</li>
+                    <li>Разработка сайтов-визиток для специалистов и экспертов</li>
+                    <li>Адаптивный дизайн для всех устройств</li>
+                    <li>Интеграция с CRM, платежными системами и аналитикой</li>
+                    <li>Оптимизация для поисковых систем (SEO)</li>
+                    <li>Техническая поддержка и обслуживание</li>
+                </ul>
+                
+                <p>Мы используем современные технологии и фреймворки для создания быстрых, безопасных и удобных в использовании сайтов. Каждый проект проходит полный цикл разработки: от проектирования и дизайна до тестирования и запуска.</p>
+                
+                <div class="price">Стоимость от 15000 рублей</div>
+                
+                <button class="order-btn" onclick="window.open('https://t.me/skyerwhyy', '_blank')">СДЕЛАТЬ ЗАКАЗ</button>
+            </div>
+            
+            <button class="btn back-btn" onclick="showPage('services-page')">ВЕРНУТЬСЯ НАЗАД</button>
+        </div>
+    </div>
+
+    <!-- НОВАЯ СТРАНИЦА: Дизайн -->
+    <div id="design-page" class="page">
+        <div class="centered">
+            <h1 class="section-title">ДИЗАЙН</h1>
+        </div>
+        <div class="page-content">
+            <div class="service-card">
+                <h2>Профессиональный дизайн для вашего бренда</h2>
+                <p>Мы создаем уникальный и запоминающийся визуальный стиль для вашего бренда, который поможет выделиться среди конкурентов и привлечь внимание целевой аудитории.</p>
+                
+                <p>Наши услуги по дизайну:</p>
+                <ul class="service-list">
+                    <li>Оформление профилей в социальных сетях</li>
+                    <li>Создание баннеров и обложек</li>
+                    <li>Разработка аватарок и иконок</li>
+                    <li>Дизайн превью для видео</li>
+                    <li>Создание фирменного стиля</li>
+                    <li>Разработка логотипов</li>
+                    <li>Дизайн презентаций</li>
+                    <li>Создание инфографики</li>
+                </ul>
+                
+                <p>Мы учитываем специфику вашей ниши, целевую аудиторию и современные тренды в дизайне. Каждый проект разрабатывается индивидуально с учетом ваших пожеланий и требований.</p>
+                
+                <div class="price">Стоимость от 1000 рублей</div>
+                
+                <button class="order-btn" onclick="window.open('https://t.me/skyerwhyy', '_blank')">СДЕЛАТЬ ЗАКАЗ</button>
+            </div>
+            
+            <button class="btn back-btn" onclick="showPage('services-page')">ВЕРНУТЬСЯ НАЗАД</button>
+        </div>
+    </div>
+
+    <!-- Страница Кейсов -->
+    <div id="cases-page" class="page">
+        <div class="centered">
+            <h1 class="section-title">КЕЙСЫ</h1>
+        </div>
+        <div class="page-content">
+            <div class="service-card">
+                <h2>Мы создаём <span class="text-highlight">САМЫЙ ЭФФЕКТИВНЫЙ И ПРОДАЮЩИЙ</span> контент</h2>
+                <p>Поэтому сотрудничаем с ведущими инфлюенсерами СНГ в медиапространстве:</p>
+                
+                <div class="client-logos">
+                    <div class="client-logo">- Глеб Соломин (878 тыс. подписчиков)</div>
+                    <div class="client-logo">- PITBIT (40 тыс. подписчиков)</div>
+                    <div class="client-logo">- Артём Бриус (1 млн. подписчиков в Instagram и огромная аудитория в Telegram)</div>
+                    <div class="client-logo">- Vlad Mishustin (193 тыс. подписчиков)</div>
+                    <div class="client-logo">- Sokol Finance (13,2 тыс. подписчиков)</div>
+                </div>
+            </div>
+            
+            <button class="btn back-btn" onclick="showPage('main-page')">ВЕРНУТЬСЯ НАЗАД</button>
+        </div>
+    </div>
+
+    <!-- Страница Основателя -->
+    <div id="founder-page" class="page">
+        <div class="centered">
+            <h1 class="section-title">ОСНОВАТЕЛЬ</h1>
+        </div>
+        <div class="page-content">
+            <div class="founder-section">
+                <h2>КТО Я И ПОЧЕМУ МНЕ СТОИТ ДОВЕРЯТЬ?</h2>
+            </div>
+            
+            <div class="founder-section">
+                <h3>Профессиональный путь</h3>
+                <p>Заработал 5000 $ на монтаже видео, а затем перешел в сферу продюсирования, где достиг первых 10 000$ доходов.</p>
+            </div>
+            
+            <div class="founder-section">
+                <h3>Результаты для клиентов</h3>
+                <p>Каждый клиент остался доволен сотрудничеством и убедился в моём профессионализме, получив значительные охваты и заинтересованность в своих продуктах.</p>
+            </div>
+            
+            <div class="founder-section">
+                <h3>Ваши перспективы</h3>
+                <p>С моей помощью ваш доход может вырасти в несколько раз, но вы, как обычно, можете упустить это предложение. Остались? Тогда напишите мне и готовьтесь к новым достижениям!</p>
+            </div>
+            
+            <button class="btn btn-primary pulse" onclick="window.open('https://t.me/skyerwhyy', '_blank')">ЗАКАЗАТЬ ПРОДЮСИРОВАНИЕ</button>
+            
+            <button class="btn back-btn" onclick="showPage('main-page')">ВЕРНУТЬСЯ НАЗАД</button>
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 'main-page';
+        let isTransitioning = false;
+
+        function showPage(pageId) {
+            if (isTransitioning || currentPage === pageId) return;
+            
+            isTransitioning = true;
+            
+            // Плавно скрыть текущую страницу
+            const currentPageElement = document.getElementById(currentPage);
+            currentPageElement.classList.add('fade-out');
+            
+            // Скрыть контент текущей страницы
+            const currentContent = currentPageElement.querySelectorAll('.content-block, .service-card, .founder-section, .section-title, .back-btn, .menu, .main-title');
+            currentContent.forEach(block => {
+                block.classList.remove('active');
+            });
+            
+            // Через 400мс показать новую страницу
+            setTimeout(() => {
+                // Скрыть все страницы
+                document.querySelectorAll('.page').forEach(page => {
+                    page.classList.remove('active');
+                    page.classList.remove('fade-out');
+                });
+                
+                // Показать выбранную страницу
+                const newPage = document.getElementById(pageId);
+                newPage.classList.add('active');
+                
+                // Показать контент с задержкой
+                setTimeout(() => {
+                    const contentBlocks = newPage.querySelectorAll('.content-block, .service-card, .founder-section, .section-title, .back-btn, .menu, .main-title');
+                    contentBlocks.forEach((block, index) => {
+                        setTimeout(() => {
+                            block.classList.add('active');
+                        }, index * 150);
+                    });
+                    
+                    isTransitioning = false;
+                }, 200);
+                
+                currentPage = pageId;
+                
+                // Прокрутка к верху страницы
+                window.scrollTo(0, 0);
+            }, 400);
+        }
+
+        // Инициализация
+        window.onload = function() {
+            const mainTitle = document.querySelector('.main-title');
+            mainTitle.classList.add('fade-in');
+        };
+    </script>
+</body>
+</html>
